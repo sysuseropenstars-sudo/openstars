@@ -6,7 +6,10 @@ import { ContainerComponent } from '../../../../shared/ui/container/container.co
   standalone: true,
   imports: [ContainerComponent],
   template: `
-    <section class="relative overflow-hidden bg-deep" aria-labelledby="hero-title">
+    <section
+      class="hero-full-viewport relative flex items-center overflow-hidden bg-deep"
+      aria-labelledby="hero-title"
+    >
       <!-- Gradient base -->
       <div
         class="absolute inset-0 bg-gradient-to-br from-deep via-[#0a4a7a] to-[#1a6eb5]"
@@ -38,8 +41,8 @@ import { ContainerComponent } from '../../../../shared/ui/container/container.co
       </div>
 
       <!-- Content -->
-      <app-container className="relative z-10">
-        <div class="py-12 sm:py-16 md:py-20 lg:py-28">
+      <app-container className="relative z-10 w-full">
+        <div class="py-8 sm:py-10">
           <p class="mb-2 text-sm text-white/80 sm:mb-3">{{ eyebrow }}</p>
           <h1
             id="hero-title"

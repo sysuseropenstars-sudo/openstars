@@ -8,6 +8,28 @@
     -webkit-text-size-adjust: 100%;
   }
 
+  :root {
+    --header-height: 4.75rem;
+  }
+
+  @media (min-width: 640px) {
+    :root {
+      --header-height: 5.25rem;
+    }
+  }
+
+  @media (min-width: 768px) {
+    :root {
+      --header-height: 5.75rem;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    :root {
+      --header-height: 6.25rem;
+    }
+  }
+
   body {
     @apply overflow-x-hidden font-sans text-ink antialiased;
   }
@@ -20,6 +42,10 @@
 @layer utilities {
   .touch-target {
     @apply min-h-[44px] min-w-[44px];
+  }
+
+  .hero-full-viewport {
+    min-height: calc(100dvh - var(--header-height));
   }
 
   .hero-bg-image {

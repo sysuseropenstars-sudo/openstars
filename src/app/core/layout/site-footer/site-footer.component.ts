@@ -7,8 +7,8 @@ import { FOOTER_LINKS } from '../../../data/landing-content';
   template: `
     <footer class="border-t border-light bg-white">
       <div class="mx-auto max-w-content-wide px-4 py-12 sm:px-6 sm:py-16 lg:px-8 xl:px-10">
-        <div class="grid grid-cols-1 gap-8 xs:grid-cols-2 sm:gap-10 md:grid-cols-2 lg:grid-cols-4 lg:gap-12">
-          <div class="xs:col-span-2 md:col-span-2 lg:col-span-1">
+        <div class="grid grid-cols-1 gap-8 sm:grid-cols-2 sm:gap-10 lg:grid-cols-3 lg:gap-12">
+          <div>
             <a href="/" class="inline-block" aria-label="OpenStars home">
               <img
                 src="/images/openstars_dark.png"
@@ -32,6 +32,8 @@ import { FOOTER_LINKS } from '../../../data/landing-content';
                     <a
                       [href]="link.href"
                       class="inline-flex min-h-[36px] items-center text-sm text-muted transition-colors hover:text-mid"
+                      [attr.target]="link.href.startsWith('http') ? '_blank' : null"
+                      [attr.rel]="link.href.startsWith('http') ? 'noopener noreferrer' : null"
                     >
                       {{ link.label }}
                     </a>
