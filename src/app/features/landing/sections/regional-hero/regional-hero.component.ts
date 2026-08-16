@@ -12,7 +12,7 @@ import { ContainerComponent } from '../../../../shared/ui/container/container.co
     >
       <!-- Gradient base -->
       <div
-        class="absolute inset-0 bg-gradient-to-br from-deep via-[#0a4a7a] to-[#1a6eb5]"
+        class="absolute inset-0 bg-gradient-to-br from-deep via-zinc-900 to-zinc-800"
         aria-hidden="true"
       ></div>
 

@@ -12,11 +12,11 @@ module.exports = {
     },
     extend: {
       colors: {
-        deep: '#053259',
-        mid: '#1E6BB8',
-        light: '#E8EDF2',
-        ink: '#051C2C',
-        muted: '#5A6872',
+        deep: '#000000',
+        mid: '#333333',
+        light: '#f4f4f5',
+        ink: '#18181b',
+        muted: '#71717a',
       },
       fontFamily: {
         serif: ['"Playfair Display"', 'Georgia', 'Times New Roman', 'serif'],
