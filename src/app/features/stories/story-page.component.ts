@@ -13,8 +13,14 @@ import { ContainerComponent } from '../../shared/ui/container/container.componen
   template: `
     @if (story(); as story) {
       <article>
-        <header class="bg-deep text-white">
-          <app-container>
+        <header class="relative min-h-[18rem] overflow-hidden bg-deep text-white sm:min-h-[22rem]">
+          <img
+            [src]="story.image"
+            [alt]="story.title"
+            class="absolute inset-0 z-0 h-full w-full object-cover"
+          />
+          <div class="absolute inset-0 z-10 bg-gradient-to-t from-black/80 via-black/45 to-black/25"></div>
+          <app-container className="relative z-20 flex min-h-[18rem] items-end sm:min-h-[22rem]">
             <div class="max-w-3xl py-8 sm:py-10">
               <a routerLink="/" class="text-xs font-semibold uppercase tracking-widest text-brand">{{ story.kind }}</a>
               <h1 class="mt-2 font-serif text-3xl leading-tight sm:text-4xl">{{ story.title }}</h1>
@@ -22,7 +28,6 @@ import { ContainerComponent } from '../../shared/ui/container/container.componen
             </div>
           </app-container>
         </header>
-        <img [src]="story.image" [alt]="story.title" class="h-40 w-full object-cover sm:h-52" />
         <app-container>
           <div class="max-w-3xl pb-10 pt-5 sm:pt-6">
             @for (block of story.blocks; track $index) {
