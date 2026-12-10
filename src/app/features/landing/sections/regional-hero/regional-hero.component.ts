@@ -43,7 +43,7 @@ import { ContainerComponent } from '../../../../shared/ui/container/container.co
       <!-- Content -->
       <app-container className="relative z-10 w-full">
         <div class="py-8 sm:py-10">
-          <p class="mb-2 text-sm text-white/80 sm:mb-3">{{ eyebrow }}</p>
+          <p class="mb-2 text-sm font-medium uppercase tracking-widest text-brand sm:mb-3">{{ eyebrow }}</p>
           <h1
             id="hero-title"
             class="font-serif text-3xl leading-tight text-white xs:text-[2rem] sm:text-4xl md:text-5xl lg:text-6xl"

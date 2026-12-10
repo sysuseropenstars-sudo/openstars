@@ -17,7 +17,7 @@ import { TextLinkComponent } from '../text-link/text-link.component';
       </a>
       <p class="mb-2 text-[11px] font-medium uppercase tracking-widest text-mid sm:text-xs">{{ category }}</p>
       <h3 class="mb-3 font-serif text-lg leading-snug text-deep sm:text-xl md:text-2xl">
-        <a [href]="href" class="hover:text-mid">{{ title }}</a>
+        <a [href]="href" class="hover:text-brand">{{ title }}</a>
       </h3>
       <div class="mt-auto">
         <app-text-link [href]="href" label="Read more" />

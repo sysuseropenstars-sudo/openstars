@@ -12,15 +12,17 @@ module.exports = {
     },
     extend: {
       colors: {
+        brand: '#a51c30',
         deep: '#000000',
         mid: '#333333',
         light: '#f4f4f5',
         ink: '#18181b',
         muted: '#71717a',
+        paper: '#ffffff',
       },
       fontFamily: {
-        serif: ['"Playfair Display"', 'Georgia', 'Times New Roman', 'serif'],
-        sans: ['Inter', 'Arial', 'sans-serif'],
+        serif: ['"Times New Roman"', 'Times', 'serif'],
+        sans: ['Poppins', 'Arial', 'sans-serif'],
       },
       maxWidth: {
         content: '1280px',

@@ -11,6 +11,17 @@ export interface LandingContent {
   careers: { title: string; body: string; ctaLabel: string; href: string };
 }
 
+/** Identity facts taken from the Openstars website brief. */
+export const COMPANY = {
+  legalName: 'Openstars Private Limited',
+  alternateLegalName: 'Openstars Pvt. Ltd.',
+  brandColors: {
+    crimson: '#a51c30',
+    black: '#000000',
+    white: '#ffffff',
+  },
+} as const;
+
 export const NAV_LINKS = [
   { label: 'Portfolio', href: '#portfolio' },
   { label: 'Careers', href: '#careers' },

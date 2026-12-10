@@ -8,7 +8,9 @@ import { SiteHeaderComponent } from './core/layout/site-header/site-header.compo
   imports: [RouterOutlet, SiteHeaderComponent, SiteFooterComponent],
   template: `
     <app-site-header />
-    <router-outlet />
+    <div id="main-content">
+      <router-outlet />
+    </div>
     <app-site-footer />
   `,
   styleUrl: './app.component.css',

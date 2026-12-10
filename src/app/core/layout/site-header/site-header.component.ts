@@ -1,9 +1,11 @@
 import { Component, HostListener, OnDestroy, signal } from '@angular/core';
-import { NAV_LINKS } from '../../../data/landing-content';
+import { RouterLink } from '@angular/router';
+import { NAV_ITEMS } from '../../../data/site-content';
 
 @Component({
   selector: 'app-site-header',
   standalone: true,
+  imports: [RouterLink],
   template: `
     <a
       href="#main-content"
@@ -12,107 +14,129 @@ import { NAV_LINKS } from '../../../data/landing-content';
       Skip to main content
     </a>
 
-    <header class="relative sticky top-0 z-50 border-b border-white/10 bg-deep/95 backdrop-blur">
-      <div class="mx-auto flex max-w-content-wide items-center justify-between gap-4 px-4 py-3.5 sm:px-6 sm:py-4 md:py-5 lg:px-8">
-        <a href="/" class="inline-flex shrink-0 items-center" aria-label="OpenStars home">
-          <img
-            src="/images/openstars_light.png"
-            alt="OpenStars"
-            class="h-10 w-auto sm:h-12 md:h-14 lg:h-16"
-          />
+    <header class="relative sticky top-0 z-50 border-b-2 border-brand bg-deep/95 backdrop-blur">
+      <div class="mx-auto flex max-w-content-wide items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:px-8">
+        <nav class="hidden items-center gap-5 lg:flex" aria-label="Primary">
+          @for (item of leftNav; track item.label) {
+            <div class="relative" (mouseenter)="openDropdown(item.label)" (mouseleave)="closeDropdown()">
+              <a [routerLink]="item.routerLink" (click)="closeDropdown()" class="text-sm font-medium text-white/90 hover:text-brand">
+                {{ item.label }}
+              </a>
+              @if (item.children?.length && openDropdownLabel() === item.label) {
+                <div class="absolute left-0 top-full z-50 min-w-56 pt-3">
+                  <div class="border border-light bg-white p-2 shadow-lg">
+                    @for (child of item.children; track child.label) {
+                      <a [routerLink]="child.routerLink" (click)="closeDropdown()" class="block px-3 py-2 text-sm text-ink hover:bg-light hover:text-brand">
+                        {{ child.label }}
+                      </a>
+                    }
+                  </div>
+                </div>
+              }
+            </div>
+          }
+        </nav>
+
+        <a routerLink="/" (click)="closeMenu()" class="inline-flex shrink-0" aria-label="Openstars home">
+          <img src="/images/openstars_light.png" alt="Openstars" class="h-10 w-auto sm:h-12" />
         </a>
 
-        <!-- Desktop navigation -->
-        <nav class="hidden items-center gap-6 xl:flex" aria-label="Primary navigation">
-          @for (link of navLinks; track link.label) {
-            <a
-              [href]="link.href"
-              class="whitespace-nowrap text-sm font-medium text-white/90 transition-colors hover:text-white"
-            >
-              {{ link.label }}
-            </a>
-          }
-        </nav>
+        <div class="hidden items-center gap-5 lg:flex">
+          <nav class="flex items-center gap-5" aria-label="Secondary">
+            @for (item of rightNav; track item.label) {
+              <div class="relative" (mouseenter)="openDropdown(item.label)" (mouseleave)="closeDropdown()">
+                <a [routerLink]="item.routerLink" (click)="closeDropdown()" class="text-sm font-medium text-white/90 hover:text-brand">
+                  {{ item.label }}
+                </a>
+                @if (item.children?.length && openDropdownLabel() === item.label) {
+                  <div class="absolute right-0 top-full z-50 min-w-56 pt-3">
+                    <div class="border border-light bg-white p-2 shadow-lg">
+                      @for (child of item.children; track child.label) {
+                        <a [routerLink]="child.routerLink" (click)="closeDropdown()" class="block px-3 py-2 text-sm text-ink hover:bg-light hover:text-brand">
+                          {{ child.label }}
+                        </a>
+                      }
+                    </div>
+                  </div>
+                }
+              </div>
+            }
+          </nav>
+          <a routerLink="/contact" class="inline-flex min-h-[40px] items-center rounded-sm bg-brand px-4 text-sm font-medium text-white hover:bg-white hover:text-brand">
+            Get in Touch
+          </a>
+        </div>
 
-        <!-- Tablet navigation (condensed) -->
-        <nav class="hidden items-center gap-3 md:flex xl:hidden" aria-label="Primary navigation">
-          @for (link of navLinks; track link.label) {
-            <a
-              [href]="link.href"
-              class="whitespace-nowrap text-xs font-medium text-white/90 transition-colors hover:text-white"
-            >
-              {{ link.label }}
-            </a>
-          }
-        </nav>
-
-        <!-- Mobile menu button -->
         <button
           type="button"
-          class="touch-target inline-flex items-center justify-center rounded-sm p-2 text-white md:hidden"
+          class="touch-target inline-flex items-center justify-center rounded-sm p-2 text-white lg:hidden"
           (click)="toggleMenu()"
           [attr.aria-expanded]="menuOpen()"
           aria-controls="mobile-nav"
           aria-label="Toggle navigation menu"
         >
-          @if (menuOpen()) {
-            <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+          <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+            @if (menuOpen()) {
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
-            </svg>
-          } @else {
-            <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+            } @else {
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
-            </svg>
-          }
+            }
+          </svg>
         </button>
       </div>
 
       @if (menuOpen()) {
-        <div
-          class="fixed inset-0 top-[57px] z-40 bg-black/50 md:hidden"
-          (click)="closeMenu()"
-          aria-hidden="true"
-        ></div>
-
-        <nav
-          id="mobile-nav"
-          class="absolute left-0 right-0 top-full z-50 max-h-[calc(100dvh-57px)] overflow-y-auto border-t border-light bg-white px-4 py-6 shadow-lg sm:px-6 md:hidden"
-          aria-label="Mobile navigation"
-        >
-          <ul class="flex flex-col gap-1">
-            @for (link of navLinks; track link.label) {
-              <li>
-                <a
-                  [href]="link.href"
-                  class="flex min-h-[44px] items-center rounded-sm px-2 text-base font-medium text-ink transition-colors hover:bg-light hover:text-mid"
-                  (click)="closeMenu()"
-                >
-                  {{ link.label }}
-                </a>
-              </li>
+        <nav id="mobile-nav" class="max-h-[calc(100dvh-4.5rem)] overflow-y-auto border-t border-light bg-white px-4 py-4 lg:hidden" aria-label="Mobile">
+          @for (item of navItems; track item.label) {
+            <a [routerLink]="item.routerLink" (click)="closeMenu()" class="flex min-h-[44px] items-center text-base font-medium text-ink">
+              {{ item.label }}
+            </a>
+            @for (child of item.children ?? []; track child.label) {
+              <a [routerLink]="child.routerLink" (click)="closeMenu()" class="flex min-h-[40px] items-center pl-4 text-sm text-muted">
+                {{ child.label }}
+              </a>
             }
-          </ul>
+          }
+          <a routerLink="/contact" (click)="closeMenu()" class="mt-3 inline-flex min-h-[44px] items-center rounded-sm bg-brand px-4 text-sm font-medium text-white">
+            Get in Touch
+          </a>
         </nav>
       }
     </header>
   `,
 })
 export class SiteHeaderComponent implements OnDestroy {
-  readonly navLinks = NAV_LINKS;
+  readonly navItems = NAV_ITEMS;
+  readonly leftNav = NAV_ITEMS.slice(0, 4);
+  readonly rightNav = NAV_ITEMS.slice(4);
   readonly menuOpen = signal(false);
+  readonly openDropdownLabel = signal<string | null>(null);
+
+  openDropdown(label: string): void {
+    this.openDropdownLabel.set(label);
+  }
+
+  closeDropdown(): void {
+    this.openDropdownLabel.set(null);
+    const active = document.activeElement;
+    if (active instanceof HTMLElement) {
+      active.blur();
+    }
+  }
 
   toggleMenu(): void {
     this.menuOpen.update((open) => !open);
-    this.syncBodyScroll();
+    document.body.style.overflow = this.menuOpen() ? 'hidden' : '';
   }
 
   closeMenu(): void {
     this.menuOpen.set(false);
-    this.syncBodyScroll();
+    document.body.style.overflow = '';
   }
 
   @HostListener('document:keydown.escape')
   onEscape(): void {
+    this.closeDropdown();
     if (this.menuOpen()) {
       this.closeMenu();
     }
@@ -120,9 +144,5 @@ export class SiteHeaderComponent implements OnDestroy {
 
   ngOnDestroy(): void {
     document.body.style.overflow = '';
-  }
-
-  private syncBodyScroll(): void {
-    document.body.style.overflow = this.menuOpen() ? 'hidden' : '';
   }
 }

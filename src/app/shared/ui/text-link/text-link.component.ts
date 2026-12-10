@@ -8,7 +8,7 @@ import { Component, Input } from '@angular/core';
       [href]="href"
       [attr.target]="external ? '_blank' : null"
       [attr.rel]="external ? 'noopener noreferrer' : null"
-      class="inline-flex min-h-[44px] items-center gap-1 text-sm font-medium text-mid transition-colors hover:text-deep sm:min-h-0"
+      class="inline-flex min-h-[44px] items-center gap-1 text-sm font-medium text-brand transition-colors hover:text-deep sm:min-h-0"
     >
       {{ label }}
       <span aria-hidden="true">→</span>

@@ -1,62 +1,85 @@
 import { Component } from '@angular/core';
-import { FOOTER_LINKS } from '../../../data/landing-content';
+import { RouterLink } from '@angular/router';
+import { COMPANY, NAV_ITEMS, TextLink } from '../../../data/site-content';
+
+interface FooterColumn {
+  label: string;
+  routerLink?: string;
+  children?: TextLink[];
+}
 
 @Component({
   selector: 'app-site-footer',
   standalone: true,
+  imports: [RouterLink],
   template: `
-    <footer class="border-t border-light bg-white">
-      <div class="mx-auto max-w-content-wide px-4 py-12 sm:px-6 sm:py-16 lg:px-8 xl:px-10">
-        <div class="grid grid-cols-1 gap-8 sm:grid-cols-2 sm:gap-10 lg:grid-cols-3 lg:gap-12">
-          <div>
-            <a href="/" class="inline-block" aria-label="OpenStars home">
-              <img
-                src="/images/openstars_dark.png"
-                alt="OpenStars"
-                class="h-12 w-auto sm:h-14 md:h-16 lg:h-[4.5rem]"
-              />
+    <footer class="border-t-2 border-brand bg-paper">
+      <div class="mx-auto max-w-content-wide px-4 py-8 sm:px-6 lg:px-8">
+        <div class="grid gap-8 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
+          <div class="sm:col-span-2 xl:col-span-1">
+            <a routerLink="/" aria-label="Openstars home">
+              <img src="/images/openstars_dark.png" alt="Openstars" class="h-12 w-auto" />
             </a>
-            <p class="mt-4 max-w-sm text-sm leading-relaxed text-muted">
-              Advancing frontier AI research for a safer, more capable future.
-            </p>
+            <p class="mt-4 text-sm font-semibold text-deep">{{ company.legalName }}</p>
+            <p class="mt-1 text-sm text-muted">{{ company.alternateLegalName }}</p>
           </div>
-
-          @for (group of footerLinks; track group.title) {
+          @for (column of columns; track column.label) {
             <div>
-              <h3 class="mb-3 text-sm font-semibold uppercase tracking-wider text-deep sm:mb-4">
-                {{ group.title }}
-              </h3>
-              <ul class="space-y-2">
-                @for (link of group.links; track link.label) {
-                  <li>
-                    <a
-                      [href]="link.href"
-                      class="inline-flex min-h-[36px] items-center text-sm text-muted transition-colors hover:text-mid"
-                      [attr.target]="link.href.startsWith('http') ? '_blank' : null"
-                      [attr.rel]="link.href.startsWith('http') ? 'noopener noreferrer' : null"
-                    >
-                      {{ link.label }}
-                    </a>
-                  </li>
-                }
-              </ul>
+              @if (column.routerLink) {
+                <a [routerLink]="column.routerLink" class="text-sm font-semibold uppercase tracking-wider text-deep">
+                  {{ column.label }}
+                </a>
+              } @else {
+                <p class="text-sm font-semibold uppercase tracking-wider text-deep">{{ column.label }}</p>
+              }
+              @if (column.children?.length) {
+                <ul class="mt-3 space-y-2">
+                  @for (child of column.children; track child.label) {
+                    <li>
+                      @if (child.href) {
+                        <a [href]="child.href" target="_blank" rel="noopener noreferrer" class="text-sm text-muted hover:text-brand">
+                          {{ child.label }}
+                        </a>
+                      } @else {
+                        <a [routerLink]="child.routerLink" class="text-sm text-muted hover:text-brand">{{ child.label }}</a>
+                      }
+                    </li>
+                  }
+                </ul>
+              }
             </div>
           }
         </div>
-
-        <div class="mt-10 flex flex-col gap-4 border-t border-light pt-6 text-sm text-muted sm:mt-12 sm:pt-8 md:flex-row md:items-center md:justify-between">
-          <p class="text-center md:text-left">&copy; {{ year }} OpenStars. All rights reserved.</p>
-          <div class="flex flex-wrap justify-center gap-x-6 gap-y-2 md:justify-end">
-            <a href="#" class="hover:text-mid">Privacy Policy</a>
-            <a href="#" class="hover:text-mid">Terms of Use</a>
-            <a href="#" class="hover:text-mid">Cookie Preferences</a>
-          </div>
-        </div>
+        <p class="mt-6 border-t border-light pt-4 text-sm text-muted">
+          &copy; {{ year }} {{ company.legalName }}. All rights reserved.
+        </p>
       </div>
     </footer>
   `,
 })
 export class SiteFooterComponent {
-  readonly footerLinks = FOOTER_LINKS;
+  readonly company = COMPANY;
   readonly year = new Date().getFullYear();
+  readonly columns: FooterColumn[] = [
+    this.navColumn('About'),
+    this.navColumn('Programs'),
+    {
+      label: 'PRODUCTS',
+      children: [
+        { label: 'Propsell', routerLink: '/companies' },
+        { label: 'propsell.si', href: 'https://propsell.si' },
+      ],
+    },
+    this.navColumn('Resources'),
+    this.navColumn('Careers'),
+  ];
+
+  private navColumn(label: string): FooterColumn {
+    const item = NAV_ITEMS.find((entry) => entry.label === label);
+    return {
+      label,
+      routerLink: item?.routerLink,
+      children: item?.children ? [...item.children] : undefined,
+    };
+  }
 }
