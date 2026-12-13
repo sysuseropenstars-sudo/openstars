@@ -16,15 +16,36 @@ export const routes: Routes = [
     path: 'stories/:slug',
     loadComponent: () => import('./features/stories/story-page.component').then((m) => m.StoryPageComponent),
   },
-  page('about', 'about'),
-  page('about/charter', 'charter'),
-  page('about/what-happens', 'what-happens'),
-  page('about/faq', 'faq'),
-  page('programs', 'programs'),
-  page('programs/venture-studio', 'venture-studio'),
-  page('programs/organisations', 'organisations'),
-  page('programs/high-schools', 'high-schools'),
-  page('companies', 'companies'),
+  {
+    path: 'about',
+    loadComponent: () =>
+      import('./features/about/about-page.component').then((m) => m.AboutPageComponent),
+  },
+  {
+    path: 'about/:section',
+    loadComponent: () =>
+      import('./features/about/about-page.component').then((m) => m.AboutPageComponent),
+  },
+  {
+    path: 'programs',
+    loadComponent: () =>
+      import('./features/programs/programs-page.component').then((m) => m.ProgramsPageComponent),
+  },
+  {
+    path: 'programs/:section',
+    loadComponent: () =>
+      import('./features/programs/programs-page.component').then((m) => m.ProgramsPageComponent),
+  },
+  {
+    path: 'companies',
+    loadComponent: () =>
+      import('./features/companies/companies-page.component').then((m) => m.CompaniesPageComponent),
+  },
+  {
+    path: 'companies/:slug',
+    loadComponent: () =>
+      import('./features/companies/company-page.component').then((m) => m.CompanyPageComponent),
+  },
   {
     path: 'people',
     loadComponent: () => import('./features/people/people-page.component').then((m) => m.PeoplePageComponent),
@@ -42,7 +63,11 @@ export const routes: Routes = [
   },
   page('resources/investors', 'investors'),
   page('resources/launch-news', 'launch-news'),
-  page('careers', 'careers'),
+  {
+    path: 'careers',
+    loadComponent: () =>
+      import('./features/careers/careers-page.component').then((m) => m.CareersPageComponent),
+  },
   {
     path: 'contact',
     loadComponent: () => import('./features/contact/contact-page.component').then((m) => m.ContactPageComponent),

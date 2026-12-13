@@ -4,64 +4,53 @@ import { ActivatedRoute, RouterLink } from '@angular/router';
 import { Title } from '@angular/platform-browser';
 import { map } from 'rxjs';
 import { COMPANY, personBySlug } from '../../data/site-content';
-import { ContainerComponent } from '../../shared/ui/container/container.component';
 
 @Component({
   selector: 'app-person-page',
   standalone: true,
-  imports: [RouterLink, ContainerComponent],
+  imports: [RouterLink],
   template: `
     @if (person(); as person) {
-      <header class="bg-deep text-white">
-        <app-container>
-          <div class="py-8 sm:py-10">
-            <a routerLink="/people" class="text-xs font-semibold uppercase tracking-widest text-brand">People</a>
-            <p class="mt-4 text-sm text-white/70">{{ person.role }}</p>
-            <h1 class="mt-2 font-serif text-4xl sm:text-5xl">{{ person.name }}</h1>
-            <p class="mt-3 text-lg text-white/85">{{ person.title }}</p>
+      <div class="bg-white text-black">
+        <div class="mx-auto max-w-xl px-4 py-12 text-center sm:px-6">
+          <div
+            class="mx-auto flex h-24 w-24 items-center justify-center rounded-full bg-light text-xl font-semibold text-black"
+            role="img"
+            [attr.aria-label]="'Photo of ' + person.name"
+          >
+            {{ initials(person.name) }}
           </div>
-        </app-container>
-      </header>
-      <app-container>
-        <div class="max-w-3xl py-6">
-          @for (paragraph of person.bio; track paragraph) {
-            <p class="mt-3 text-base leading-7 text-ink first:mt-0">{{ paragraph }}</p>
-          }
-          @if (person.links?.length) {
-            <div class="mt-8 flex flex-wrap gap-4">
-              @for (link of person.links; track link.label) {
-                @if (link.href) {
-                  <a [href]="link.href" target="_blank" rel="noopener noreferrer" class="text-sm font-medium text-brand">
-                    {{ link.label }}
+          <h1 class="mt-5 text-3xl font-semibold text-black">{{ person.name }}</h1>
+          <p class="mt-1 text-xs font-medium uppercase tracking-[0.18em] text-black">{{ person.title }}</p>
+          @if (linked(person.links); as links) {
+            @if (links.length) {
+              <div class="mt-4 flex items-center justify-center gap-3">
+                @for (link of links; track link.label) {
+                  <a
+                    [href]="link.href"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex h-8 min-w-8 items-center justify-center rounded-full border border-black px-2 text-xs font-semibold text-black hover:border-brand hover:text-brand"
+                    [attr.aria-label]="link.label"
+                  >
+                    {{ mark(link.label) }}
                   </a>
-                } @else {
-                  <span class="text-sm text-muted">{{ link.label }}</span>
                 }
-              }
-            </div>
+              </div>
+            }
           }
-          @if (person.companies?.length) {
-            <h2 class="mt-8 font-serif text-xl text-deep">Companies Rajveer Built</h2>
-            <ul class="mt-4 grid gap-3 sm:grid-cols-2">
-              @for (company of person.companies; track company) {
-                <li class="flex min-h-24 items-center gap-4 border border-light px-4 py-3">
-                  @if (logoFor(company); as logo) {
-                    <img [src]="logo" [alt]="company" class="h-10 w-auto object-contain" />
-                  }
-                  <span class="text-sm font-medium text-deep">{{ company }}</span>
-                </li>
-              }
-            </ul>
-          }
+          <div class="mt-6 space-y-4 text-left">
+            @for (paragraph of person.bio; track paragraph) {
+              <p class="text-sm leading-7 text-black sm:text-base">{{ paragraph }}</p>
+            }
+          </div>
         </div>
-      </app-container>
+      </div>
     } @else {
-      <app-container>
-        <div class="py-20">
-          <h1 class="font-serif text-3xl">This profile is not in the brief.</h1>
-          <a routerLink="/people" class="mt-6 inline-flex text-brand">Back to people</a>
-        </div>
-      </app-container>
+      <div class="mx-auto max-w-content px-4 py-20">
+        <h1 class="text-3xl font-semibold text-black">This profile is not in the brief.</h1>
+        <a routerLink="/people" class="mt-6 inline-flex text-brand">Back to people</a>
+      </div>
     }
   `,
 })
@@ -73,16 +62,27 @@ export class PersonPageComponent {
   });
   readonly person = computed(() => personBySlug(this.slug()));
 
-  logoFor(company: string): string | null {
-    if (company === 'Openstars') return '/images/openstars_dark.png';
-    if (company === 'Propsell') return '/images/PropnutlogoBlue.png';
-    return null;
-  }
-
   constructor() {
     effect(() => {
       const person = this.person();
       this.title.setTitle(person ? `${person.name} | ${COMPANY.legalName}` : COMPANY.legalName);
     });
+  }
+
+  initials(name: string): string {
+    return name
+      .split(' ')
+      .slice(0, 2)
+      .map((part) => part[0])
+      .join('');
+  }
+
+  linked(links: { label: string; href?: string }[] | undefined): { label: string; href: string }[] {
+    return (links ?? []).filter((link): link is { label: string; href: string } => !!link.href);
+  }
+
+  mark(label: string): string {
+    const word = label.replace(/^https?:\/\//, '').split('.')[0];
+    return word.slice(0, 2).toUpperCase();
   }
 }

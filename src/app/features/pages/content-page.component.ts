@@ -11,15 +11,15 @@ import { ContainerComponent } from '../../shared/ui/container/container.componen
   template: `
     @if (page(); as page) {
       <article>
-        <header class="bg-deep text-white">
+        <header class="border-b border-light bg-white text-black">
           <app-container>
             <div class="py-8 sm:py-10">
               @if (page.kicker) {
                 <p class="text-xs font-semibold uppercase tracking-widest text-brand">{{ page.kicker }}</p>
               }
-              <h1 class="mt-2 max-w-4xl font-serif text-3xl leading-tight sm:text-4xl">{{ page.title }}</h1>
+              <h1 class="mt-2 max-w-4xl text-3xl font-semibold leading-tight text-black sm:text-4xl">{{ page.title }}</h1>
               @if (page.lede) {
-                <p class="mt-3 max-w-3xl text-base leading-7 text-white/85 sm:text-lg">{{ page.lede }}</p>
+                <p class="mt-3 max-w-3xl text-base leading-7 text-black sm:text-lg">{{ page.lede }}</p>
               }
               @if (page.image) {
                 <img [src]="page.image" alt="" class="mt-5 h-40 w-full max-w-3xl object-cover sm:h-52" />
@@ -33,15 +33,15 @@ import { ContainerComponent } from '../../shared/ui/container/container.componen
             @for (block of page.blocks; track $index) {
               <section class="mt-6 space-y-3 first:mt-0">
                 @if (block.heading) {
-                  <h2 class="border-l-4 border-brand pl-4 font-serif text-xl leading-snug text-deep sm:text-2xl">
+                  <h2 class="border-l-4 border-brand pl-4 text-xl font-semibold leading-snug text-black sm:text-2xl">
                     {{ block.heading }}
                   </h2>
                 }
                 @for (paragraph of block.paragraphs ?? []; track paragraph) {
-                  <p class="text-base leading-7 text-ink">{{ paragraph }}</p>
+                  <p class="text-base leading-7 text-black">{{ paragraph }}</p>
                 }
                 @if (block.list?.length) {
-                  <ul class="list-disc space-y-1.5 pl-5 text-base leading-7 text-ink">
+                  <ul class="list-disc space-y-1.5 pl-5 text-base leading-7 text-black">
                     @for (item of block.list; track item) {
                       <li>{{ item }}</li>
                     }

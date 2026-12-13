@@ -7,11 +7,11 @@ import { PrimaryButtonComponent } from '../../../../shared/ui/primary-button/pri
   standalone: true,
   imports: [ContainerComponent, PrimaryButtonComponent],
   template: `
-    <section id="careers" class="bg-deep py-12 text-white sm:py-16 md:py-20" aria-labelledby="careers-title">
+    <section id="careers" class="border-y border-light bg-white py-12 text-black sm:py-16 md:py-20" aria-labelledby="careers-title">
       <app-container>
         <div class="max-w-3xl">
-          <h2 id="careers-title" class="border-l-4 border-brand pl-4 font-serif text-2xl sm:text-3xl md:text-4xl">{{ title }}</h2>
-          <p class="mt-4 text-base leading-relaxed text-light sm:mt-6 sm:text-lg">{{ body }}</p>
+          <h2 id="careers-title" class="border-l-4 border-brand pl-4 text-2xl font-semibold text-black sm:text-3xl md:text-4xl">{{ title }}</h2>
+          <p class="mt-4 text-base leading-relaxed text-black sm:mt-6 sm:text-lg">{{ body }}</p>
           <div class="mt-6 sm:mt-8">
             <app-primary-button variant="inverse" [href]="href" [label]="ctaLabel" />
           </div>

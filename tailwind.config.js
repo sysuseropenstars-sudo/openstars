@@ -16,12 +16,12 @@ module.exports = {
         deep: '#000000',
         mid: '#333333',
         light: '#f4f4f5',
-        ink: '#18181b',
-        muted: '#71717a',
+        ink: '#000000',
+        muted: '#333333',
         paper: '#ffffff',
       },
       fontFamily: {
-        serif: ['"Times New Roman"', 'Times', 'serif'],
+        serif: ['Poppins', 'Arial', 'sans-serif'],
         sans: ['Poppins', 'Arial', 'sans-serif'],
       },
       maxWidth: {

@@ -57,7 +57,7 @@ export const LANDING_CONTENT: LandingContent = {
       description:
         'An AI-powered real estate platform helping buyers and agents discover properties in Pune with intelligent search and personalized recommendations.',
       href: 'https://aqariweb.netlify.app/#/login?returnUrl=%2Fsearch',
-      logoUrl: '/images/PropnutlogoBlue.png',
+      logoUrl: '/images/propsell-logo.png',
     },
   ],
   careers: {

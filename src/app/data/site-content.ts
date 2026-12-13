@@ -32,7 +32,7 @@ export interface SitePage {
 
 export interface Story {
   slug: string;
-  kind: 'Idea' | 'Impact' | 'Insight';
+  kind: 'Article' | 'Impact' | 'Insight' | 'Case Study';
   title: string;
   imageLine: string;
   image: string;
@@ -57,24 +57,8 @@ export interface NavItem {
 
 export const NAV_ITEMS: NavItem[] = [
   { label: 'Home', routerLink: '/' },
-  {
-    label: 'About',
-    routerLink: '/about',
-    children: [
-      { label: 'Our Charter', routerLink: '/about/charter' },
-      { label: 'What Happens at Openstars', routerLink: '/about/what-happens' },
-      { label: 'FAQ', routerLink: '/about/faq' },
-    ],
-  },
-  {
-    label: 'Programs',
-    routerLink: '/programs',
-    children: [
-      { label: 'Venture Studio', routerLink: '/programs/venture-studio' },
-      { label: 'Si for Organizations', routerLink: '/programs/organisations' },
-      { label: 'Si for High Schools', routerLink: '/programs/high-schools' },
-    ],
-  },
+  { label: 'About', routerLink: '/about' },
+  { label: 'Programs', routerLink: '/programs' },
   { label: 'Companies', routerLink: '/companies' },
   { label: 'People', routerLink: '/people' },
   {
@@ -117,7 +101,7 @@ export const HOME = {
 export const STORIES: Story[] = [
   {
     slug: 'from-artificial-to-super-intelligence',
-    kind: 'Idea',
+    kind: 'Article',
     title: 'From Artificial to Super Intelligence',
     imageLine: "AI helps us do tasks. Si will do the work. Here's what changes in between.",
     image: 'https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=1600&q=80',
@@ -179,7 +163,7 @@ export const STORIES: Story[] = [
   },
   {
     slug: 'we-stopped-reading',
-    kind: 'Idea',
+    kind: 'Article',
     title: 'We Stopped Reading. What Comes Next?',
     imageLine: "People now upload a one-page document to an AI just to understand it. It's useful. It's also a signal.",
     image: 'https://images.unsplash.com/photo-1481627834876-b7833e8f5570?auto=format&fit=crop&w=1600&q=80',
@@ -358,7 +342,7 @@ export const STORIES: Story[] = [
   },
   {
     slug: 'salesforce-partner',
-    kind: 'Insight',
+    kind: 'Case Study',
     title: 'Helping a Salesforce Partner Sell the Next Generation of Salesforce',
     imageLine: "How we automated a Salesforce implementation partner's delivery workflows, and turned them into an agentic-AI-ready team.",
     image: 'https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=1600&q=80',

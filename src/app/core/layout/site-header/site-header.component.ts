@@ -14,12 +14,26 @@ import { NAV_ITEMS } from '../../../data/site-content';
       Skip to main content
     </a>
 
-    <header class="relative sticky top-0 z-50 border-b-2 border-brand bg-deep/95 backdrop-blur">
+    <header
+      class="relative sticky top-0 z-50 border-b-2 border-transparent transition-colors duration-300"
+      [class.bg-brand]="scrolled()"
+      [class.text-white]="scrolled()"
+      [class.bg-white]="!scrolled()"
+      [class.text-black]="!scrolled()"
+    >
       <div class="mx-auto flex max-w-content-wide items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:px-8">
         <nav class="hidden items-center gap-5 lg:flex" aria-label="Primary">
           @for (item of leftNav; track item.label) {
             <div class="relative" (mouseenter)="openDropdown(item.label)" (mouseleave)="closeDropdown()">
-              <a [routerLink]="item.routerLink" (click)="closeDropdown()" class="text-sm font-medium text-white/90 hover:text-brand">
+              <a
+                [routerLink]="item.routerLink"
+                (click)="closeDropdown()"
+                class="text-sm font-medium"
+                [class.text-white]="scrolled()"
+                [class.hover:underline]="scrolled()"
+                [class.text-black]="!scrolled()"
+                [class.hover:text-brand]="!scrolled()"
+              >
                 {{ item.label }}
               </a>
               @if (item.children?.length && openDropdownLabel() === item.label) {
@@ -38,14 +52,26 @@ import { NAV_ITEMS } from '../../../data/site-content';
         </nav>
 
         <a routerLink="/" (click)="closeMenu()" class="inline-flex shrink-0" aria-label="Openstars home">
-          <img src="/images/openstars_light.png" alt="Openstars" class="h-10 w-auto sm:h-12" />
+          <img
+            [src]="scrolled() ? '/images/openstars_light.png' : '/images/openstars_dark.png'"
+            alt="Openstars"
+            class="h-10 w-auto sm:h-12"
+          />
         </a>
 
         <div class="hidden items-center gap-5 lg:flex">
           <nav class="flex items-center gap-5" aria-label="Secondary">
             @for (item of rightNav; track item.label) {
               <div class="relative" (mouseenter)="openDropdown(item.label)" (mouseleave)="closeDropdown()">
-                <a [routerLink]="item.routerLink" (click)="closeDropdown()" class="text-sm font-medium text-white/90 hover:text-brand">
+                <a
+                  [routerLink]="item.routerLink"
+                  (click)="closeDropdown()"
+                  class="text-sm font-medium"
+                  [class.text-white]="scrolled()"
+                  [class.hover:underline]="scrolled()"
+                  [class.text-black]="!scrolled()"
+                  [class.hover:text-brand]="!scrolled()"
+                >
                   {{ item.label }}
                 </a>
                 @if (item.children?.length && openDropdownLabel() === item.label) {
@@ -62,14 +88,24 @@ import { NAV_ITEMS } from '../../../data/site-content';
               </div>
             }
           </nav>
-          <a routerLink="/contact" class="inline-flex min-h-[40px] items-center rounded-sm bg-brand px-4 text-sm font-medium text-white hover:bg-white hover:text-brand">
+          <a
+            routerLink="/contact"
+            class="inline-flex min-h-[40px] items-center rounded-sm px-4 text-sm font-medium hover:bg-black"
+            [class.bg-white]="scrolled()"
+            [class.text-brand]="scrolled()"
+            [class.hover:text-white]="scrolled()"
+            [class.bg-brand]="!scrolled()"
+            [class.text-white]="!scrolled()"
+          >
             Get in Touch
           </a>
         </div>
 
         <button
           type="button"
-          class="touch-target inline-flex items-center justify-center rounded-sm p-2 text-white lg:hidden"
+          class="touch-target inline-flex items-center justify-center rounded-sm p-2 lg:hidden"
+          [class.text-white]="scrolled()"
+          [class.text-black]="!scrolled()"
           (click)="toggleMenu()"
           [attr.aria-expanded]="menuOpen()"
           aria-controls="mobile-nav"
@@ -111,6 +147,16 @@ export class SiteHeaderComponent implements OnDestroy {
   readonly rightNav = NAV_ITEMS.slice(4);
   readonly menuOpen = signal(false);
   readonly openDropdownLabel = signal<string | null>(null);
+  readonly scrolled = signal(false);
+
+  constructor() {
+    this.onWindowScroll();
+  }
+
+  @HostListener('window:scroll')
+  onWindowScroll(): void {
+    this.scrolled.set(window.scrollY > 8);
+  }
 
   openDropdown(label: string): void {
     this.openDropdownLabel.set(label);

@@ -9,17 +9,17 @@ import { ContainerComponent } from '../../shared/ui/container/container.componen
   standalone: true,
   imports: [ReactiveFormsModule, ContainerComponent],
   template: `
-    <header class="bg-[#f5f5ee] py-8 text-center sm:py-10">
+    <header class="bg-white py-8 text-center text-black sm:py-10">
       <app-container>
-        <h1 class="font-serif text-4xl text-[#16140f] sm:text-5xl">Subscribe to Openstars Newsletter</h1>
-        <p class="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-[#16140f]">
+        <h1 class="text-4xl font-semibold text-black sm:text-5xl">Subscribe to Openstars Newsletter</h1>
+        <p class="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-black">
           Keep up with the latest news, launches, jobs, and events from the Openstars community.
         </p>
-        <p class="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-[#16140f]/80">
+        <p class="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-black">
           {{ featured.body }}
         </p>
         @if (sent()) {
-          <p class="mx-auto mt-8 max-w-xl text-base text-[#16140f]">
+          <p class="mx-auto mt-8 max-w-xl text-base text-black">
             Email noted on this page. A mailing-list address was not included, so this form does not subscribe you yet.
           </p>
         } @else {
@@ -31,7 +31,7 @@ import { ContainerComponent } from '../../shared/ui/container/container.componen
               type="email"
               placeholder="Email address"
               autocomplete="email"
-              class="min-h-[48px] flex-1 border border-[#16140f] bg-white px-4 text-base outline-none focus:border-brand"
+              class="min-h-[48px] flex-1 border border-black bg-white px-4 text-base text-black outline-none focus:border-brand"
             />
             <button type="submit" class="inline-flex min-h-[48px] items-center justify-center rounded-sm bg-brand px-6 text-sm font-medium text-white">
               Subscribe

@@ -13,18 +13,17 @@ import { ContainerComponent } from '../../shared/ui/container/container.componen
   template: `
     @if (story(); as story) {
       <article>
-        <header class="relative min-h-[18rem] overflow-hidden bg-deep text-white sm:min-h-[22rem]">
+        <header class="bg-white text-black">
           <img
             [src]="story.image"
             [alt]="story.title"
-            class="absolute inset-0 z-0 h-full w-full object-cover"
+            class="h-48 w-full object-cover sm:h-64"
           />
-          <div class="absolute inset-0 z-10 bg-gradient-to-t from-black/80 via-black/45 to-black/25"></div>
-          <app-container className="relative z-20 flex min-h-[18rem] items-end sm:min-h-[22rem]">
+          <app-container>
             <div class="max-w-3xl py-8 sm:py-10">
               <a routerLink="/" class="text-xs font-semibold uppercase tracking-widest text-brand">{{ story.kind }}</a>
-              <h1 class="mt-2 font-serif text-3xl leading-tight sm:text-4xl">{{ story.title }}</h1>
-              <p class="mt-3 text-base leading-7 text-white/85 sm:text-lg">{{ story.imageLine }}</p>
+              <h1 class="mt-2 text-3xl font-semibold leading-tight text-black sm:text-4xl">{{ story.title }}</h1>
+              <p class="mt-3 text-base leading-7 text-black sm:text-lg">{{ story.imageLine }}</p>
             </div>
           </app-container>
         </header>
@@ -33,13 +32,13 @@ import { ContainerComponent } from '../../shared/ui/container/container.componen
             @for (block of story.blocks; track $index) {
               <section class="mt-6 space-y-3 first:mt-0">
                 @if (block.heading) {
-                  <h2 class="font-serif text-xl leading-snug text-deep sm:text-2xl">{{ block.heading }}</h2>
+                  <h2 class="text-xl font-semibold leading-snug text-black sm:text-2xl">{{ block.heading }}</h2>
                 }
                 @for (paragraph of block.paragraphs ?? []; track paragraph) {
-                  <p class="text-base leading-7 text-ink">{{ paragraph }}</p>
+                  <p class="text-base leading-7 text-black">{{ paragraph }}</p>
                 }
                 @if (block.list?.length) {
-                  <ul class="list-disc space-y-1.5 pl-5 text-base leading-7 text-ink">
+                  <ul class="list-disc space-y-1.5 pl-5 text-base leading-7 text-black">
                     @for (item of block.list; track item) {
                       <li>{{ item }}</li>
                     }

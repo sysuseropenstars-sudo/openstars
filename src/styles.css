@@ -31,7 +31,16 @@
   }
 
   body {
-    @apply overflow-x-hidden bg-paper font-sans text-ink antialiased;
+    @apply overflow-x-hidden bg-white font-sans text-black antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-sans text-black;
   }
 
   a:focus-visible,

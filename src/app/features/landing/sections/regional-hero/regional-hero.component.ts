@@ -7,12 +7,12 @@ import { ContainerComponent } from '../../../../shared/ui/container/container.co
   imports: [ContainerComponent],
   template: `
     <section
-      class="hero-full-viewport relative flex items-center overflow-hidden bg-deep"
+      class="hero-full-viewport relative flex items-center overflow-hidden bg-white"
       aria-labelledby="hero-title"
     >
       <!-- Gradient base -->
       <div
-        class="absolute inset-0 bg-gradient-to-br from-deep via-zinc-900 to-zinc-800"
+        class="absolute inset-0 bg-white"
         aria-hidden="true"
       ></div>
 
@@ -23,12 +23,12 @@ import { ContainerComponent } from '../../../../shared/ui/container/container.co
         preserveAspectRatio="xMidYMid slice"
         aria-hidden="true"
       >
-        <path d="M0,80 Q360,200 720,120 T1440,80" fill="none" stroke="white" stroke-width="1" />
-        <path d="M0,140 Q360,260 720,180 T1440,140" fill="none" stroke="white" stroke-width="1" />
-        <path d="M0,200 Q360,320 720,240 T1440,200" fill="none" stroke="white" stroke-width="1" />
-        <path d="M0,260 Q360,380 720,300 T1440,260" fill="none" stroke="white" stroke-width="1" />
-        <path d="M0,320 Q360,440 720,360 T1440,320" fill="none" stroke="white" stroke-width="1" />
-        <path d="M0,380 Q360,500 720,420 T1440,380" fill="none" stroke="white" stroke-width="0.75" />
+        <path d="M0,80 Q360,200 720,120 T1440,80" fill="none" stroke="#a51c30" stroke-width="1" />
+        <path d="M0,140 Q360,260 720,180 T1440,140" fill="none" stroke="#a51c30" stroke-width="1" />
+        <path d="M0,200 Q360,320 720,240 T1440,200" fill="none" stroke="#a51c30" stroke-width="1" />
+        <path d="M0,260 Q360,380 720,300 T1440,260" fill="none" stroke="#a51c30" stroke-width="1" />
+        <path d="M0,320 Q360,440 720,360 T1440,320" fill="none" stroke="#a51c30" stroke-width="1" />
+        <path d="M0,380 Q360,500 720,420 T1440,380" fill="none" stroke="#a51c30" stroke-width="0.75" />
       </svg>
 
       <!-- Background image (faded on right) -->
@@ -46,13 +46,13 @@ import { ContainerComponent } from '../../../../shared/ui/container/container.co
           <p class="mb-2 text-sm font-medium uppercase tracking-widest text-brand sm:mb-3">{{ eyebrow }}</p>
           <h1
             id="hero-title"
-            class="font-serif text-3xl leading-tight text-white xs:text-[2rem] sm:text-4xl md:text-5xl lg:text-6xl"
+            class="text-3xl font-semibold leading-tight text-black xs:text-[2rem] sm:text-4xl md:text-5xl lg:text-6xl"
           >
             {{ title }}
           </h1>
           <div class="mt-6 max-w-2xl space-y-4 sm:mt-8 sm:space-y-5">
             @for (paragraph of lead; track paragraph) {
-              <p class="text-base leading-relaxed text-white/90 sm:text-lg md:text-xl">
+              <p class="text-base leading-relaxed text-black sm:text-lg md:text-xl">
                 {{ paragraph }}
               </p>
             }
